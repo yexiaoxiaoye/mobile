@@ -13,24 +13,24 @@ if (typeof window.FriendsCircle === 'undefined') {
     constructor() {
       this.friendsCircleData = new Map(); // 存储朋友圈数据
       this.likesData = new Map(); // 存储点赞数据
-      this.lastProcessedMessageId = null;
-      this.lastProcessedMessageIndex = -1; // 记录上次处理到的消息索引
+      thislastProcessedMessageIdnull
+      thislastProcessedMessageIndex1// 记录上次处理到的消息索引
 
       // 朋友圈格式正则表达式 - 更精确的匹配，避免跨行匹配
-      this.patterns = {
+      thispatterns{
         // 文字朋友圈：[朋友圈|角色名|好友ID|w楼层ID|内容]
-        textCircle: /\[朋友圈\|([^|\]]+)\|([^|\]]+)\|(w\d+)\|([^\]]+?)\]/g,
+        textCircle/\[朋友圈\|([^|\]]+)\|([^|\]]+)\|(w\d+)\|([^\]]+?)\]/g
         // 视觉朋友圈（带文字）：[朋友圈|角色名|好友ID|s楼层ID|图片描述|文字内容]
-        visualCircle: /\[朋友圈\|([^|\]]+)\|([^|\]]+)\|(s\d+)\|([^|]+?)\|([^\]]+?)\]/g,
+        visualCircle/\[朋友圈\|([^|\]]+)\|([^|\]]+)\|(s\d+)\|([^|]+?)\|([^\]]+?)\]/g
         // 视觉朋友圈（无文字）：[朋友圈|角色名|好友ID|s楼层ID|图片描述]
-        visualCircleNoText: /\[朋友圈\|([^|\]]+)\|([^|\]]+)\|(s\d+)\|([^\]]+?)\]/g,
+        visualCircleNoText/\[朋友圈\|([^|\]]+)\|([^|\]]+)\|(s\d+)\|([^\]]+?)\]/g
         // 🌟 新增：用户发送的图片朋友圈格式（6个部分）：[朋友圈|角色名|好友ID|s楼层ID|图片描述|文字内容]
-        userVisualCircle: /\[朋友圈\|([^|\]]+)\|([^|\]]+)\|(s\d+)\|我的图片:\s*([^|]+?)\|([^\]]+?)\]/g,
+        userVisualCircle: /\[朋友圈\|([^|\]]+)\|([^|\]]+)\|(s\d+)\|我的图片:\s*([^|]+?)\|([^\]]+?)\]/g
         // 朋友圈回复
-        circleReply: /\[朋友圈回复\|([^|\]]+)\|([^|\]]+)\|([ws]\d+)\|([^\]]+?)\]/g,
-      };
+        circleReply/\[朋友圈回复\|([^|\]]+)\|([^|\]]+)\|([ws]\d+)\|([^\]]+?)\]/g
+      }
 
-      console.log('[Friends Circle] 朋友圈数据管理器初始化完成');
+      consolelog('[Friends Circle] 朋友圈数据管理器初始化完成')
     }
 
     /**
@@ -65,7 +65,7 @@ if (typeof window.FriendsCircle === 'undefined') {
       }
 
       // 检查内容长度是否合理（太长可能包含了其他内容）
-      if (content.length > 1000) {
+      if (content.length > 3000) {
         console.log(`[Friends Circle] ❌ 内容过长，可能包含无关内容: ${content.length} 字符`);
         return false;
       }
