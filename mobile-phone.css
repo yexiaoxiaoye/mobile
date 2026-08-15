@@ -1,8 +1,7 @@
 /* 手机前端框架 - 可爱的iOS风格样式 */
 
 /* 引入Font Awesome */
-@import url('');
-
+ 
 /* 触发按钮 */
 .mobile-phone-trigger {
   position: absolute;
@@ -16,13 +15,70 @@
   font-size: 18px;
   cursor: pointer;
   z-index: 9999;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4);
   transition: all 0.3s ease;
+  --mobile-generation-progress: 0%;
+  --mobile-generation-color: #d94a66;
+  --mobile-generation-bg: rgba(217, 74, 102, 0.16);
 }
 
 .mobile-phone-trigger:hover {
   transform: scale(1.1);
   box-shadow: 0 6px 20px rgba(255, 154, 158, 0.6);
+}
+
+.mobile-trigger-icon {
+  position: relative;
+  z-index: 3;
+  line-height: 1;
+}
+
+.mobile-trigger-progress {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s ease, transform .25s ease;
+  -webkit-mask: radial-gradient(circle, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(circle, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  background: conic-gradient(var(--mobile-generation-color) var(--mobile-generation-progress), var(--mobile-generation-bg) 0);
+}
+
+.mobile-phone-trigger-busy .mobile-trigger-progress {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.mobile-phone-trigger-busy::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  right: 3px;
+  top: 4px;
+  background: var(--mobile-generation-color);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.86), 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.mobile-phone-trigger-sub {
+  --mobile-generation-color: #20c997;
+  --mobile-generation-bg: rgba(32, 201, 151, 0.14);
+}
+
+.mobile-phone-trigger[data-generation-state="error"] {
+  --mobile-generation-color: #ff7675;
+  --mobile-generation-bg: rgba(255, 118, 117, 0.16);
+}
+
+.mobile-phone-trigger[data-radar-state="error"] {
+  box-shadow: 0 0 0 3px rgba(255, 118, 117, 0.28), 0 4px 15px rgba(255, 154, 158, 0.4);
 }
 
 /* 手机容器 */
@@ -166,7 +222,7 @@
   gap: 20px;
   background: #fff;
   border-radius: 0 0 20px 20px;
-  background: url(../mobile/images/p-bg.jpg) no-repeat center center;
+  background: url(../mobile/images/purple2.jpg) no-repeat center center;
   background-size: cover;
 }
 
@@ -2372,3 +2428,82 @@
   filter: brightness(1.05);
 }
 .mobile-api-config-form #api-system-prompt{display: none;}
+
+/* ============================================================
+   李律师手机 UI 深度定制 - 九宫格全图标注入版
+   ============================================================ */
+
+/* --- 1. 全局卸妆：清空所有旧图标残留，建立磨砂底座 --- */
+.app-icon-bg::before, 
+.app-icon-bg::after,
+.app-icon-bg i, 
+.app-icon-bg span {
+    display: none !important;
+    content: none !important;
+    opacity: 0 !important;
+}
+
+.app-icon-bg {
+    font-size: 0 !important;
+    color: transparent !important;
+    background: rgba(255, 255, 255, 0.45) !important;
+    backdrop-filter: blur(8px) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.7) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+    transition: all 0.3s ease !important;
+    border-radius: 18px !important; /* 让方块更圆润可爱 */
+}
+
+/* 统一文字样式：白色字体 + 阴影 */
+.app-label {
+    color: #ffffff !important;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5) !important;
+    font-weight: 500 !important;
+}
+
+/* 已迁移到服务器的三个入口图标。 */
+html body .mobile-phone-frame .app-icon[data-app='messages'] .app-icon-bg {
+    background-image: url('../mobile/images/weixin.png') !important;
+    background-size: 100% !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+html body .mobile-phone-frame .app-icon[data-app='api'] .app-icon-bg {
+    background-image: url('../mobile/images/setting2.png') !important;
+    background-size: 95% !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+html body .mobile-phone-frame .app-icon[data-app='theme'] .app-icon-bg {
+    background-image: url('../mobile/images/theme2.png') !important;
+    background-size: 95% !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+/* --- 手机交互安全性补丁 --- */
+.app-icon, 
+.app-icon-bg, 
+.app-label {
+    /* 核心：禁止抹蓝和选中，释放翻页权限 */
+    user-select: none !important;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    
+    /* 核心：解决 PC 端图标被“拎起来”飞出的尴尬 */
+    -webkit-user-drag: none !important;
+    
+    /* 核心：保持点击依然有效 */
+    pointer-events: auto !important;
+    
+    /* 视觉反馈：鼠标移上去变成小手，像真实的网页交互 */
+    cursor: pointer;
+}
+
+/* 确保容器在划动时不会误触发系统的拖拽意图 */
+#app-pages-wrapper {
+    touch-action: pan-y; /* 允许垂直滚动（如果有的话），拦截水平默认行为 */
+    user-select: none;
+}
